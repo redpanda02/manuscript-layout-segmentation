@@ -1,0 +1,10 @@
+page,width,height,text_pixels,text_percent,unique_values,raw_exists,bgcorr_exists,niblack_exists,sauvola_exists
+1,603,706,115823,27.21,"0,1",True,True,True,True
+10,612,726,226942,51.08,"0,1",True,True,True,True
+11,624,730,231520,50.83,"0,1",True,True,True,True
+3,610,720,105398,24.0,"0,1",True,True,True,True
+5,597,736,232082,52.82,"0,1",True,True,True,True
+6,603,708,140518,32.91,"0,1",True,True,True,True
+7,612,693,95981,22.63,"0,1",True,True,True,True
+8,601,736,221259,50.02,"0,1",True,True,True,True
+9,585,712,219161,52.62,"0,1",True,True,True,True
