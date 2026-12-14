@@ -1,0 +1,36 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "text",
+      "points": [
+        [
+          67.92038958840573,
+          59.43642608415866
+        ],
+        [
+          463.3201602759293,
+          56.90721646355617
+        ],
+        [
+          425.3820159668918,
+          653.8006869257453
+        ],
+        [
+          41.78522350884663,
+          650.4284074316085
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "5.png",
+  "imageData": null,
+  "imageHeight": 736,
+  "imageWidth": 597
+}
