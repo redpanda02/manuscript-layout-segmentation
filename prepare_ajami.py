@@ -110,7 +110,7 @@ def make_variants(gray: np.ndarray):
     if window % 2 == 0:
         window += 1
 
-    niblack_threshold = threshold_niblack(bgcorr, window_size=window, k=-0.2)
+    niblack_threshold = threshold_niblack(bgcorr, window_size=window, k=0.2)
     sauvola_threshold = threshold_sauvola(
         bgcorr, window_size=window, k=0.2, r=128
     )
