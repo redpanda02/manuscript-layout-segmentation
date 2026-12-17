@@ -26,21 +26,17 @@ Run this in the terminal for the Python environment that will run the script:
 python -m pip install numpy opencv-python scikit-image
 ```
 
-The import name is `skimage`, but the package to install is `scikit-image`. If working in a notebook, use `%pip install numpy opencv-python scikit-image` in a cell so the packages install into the notebook's active environment.
+The import name is `skimage`, but the package to install is `scikit-image`.
 
 ### 3. Run preprocessing
 
-From the project directory in PowerShell:
+Open a terminal in the project directory and run:
 
 ```powershell
-python .\prepare_ajami.py --images .\dataset --output .\prepared
+python prepare_ajami.py
 ```
 
-The options default to `dataset` and `prepared`. When running from a notebook, run the script with IPython's `%run` magic rather than executing the whole script in a cell; this keeps Jupyter's own `--f` argument from being parsed by the script:
-
-```python
-%run ".\prepare_ajami.py" --images .\dataset --output .\prepared
-```
+This uses the default input folder `dataset` and output folder `prepared`.
 
 ### 4. Review the outputs
 
@@ -57,16 +53,30 @@ prepared/
     1.png
 ```
 
-Masks use class IDs: `0` is background and `1` is text. The foreground value of `1` can look black in ordinary image viewers because it is very dark in an 8-bit image. The values are intentional; keep them as class IDs for training. To view a mask clearly in a notebook, display it with a fixed range:
+Masks use class IDs: `0` is background and `1` is text. The foreground value of `1` can look black in ordinary image viewers because it is very dark in an 8-bit image. The values are intentional; keep them as class IDs for training.
 
-```python
-import cv2
-import matplotlib.pyplot as plt
+### 5. Check the prepared dataset
 
-mask = cv2.imread(r"prepared\masks\1.png", cv2.IMREAD_UNCHANGED)
-plt.imshow(mask, cmap="gray", vmin=0, vmax=1)
-plt.axis("off")
-plt.show()
+From the project directory, run:
+
+```powershell
+python check_ajami_dataset.py
 ```
 
-Install `matplotlib` as well if it is not already available in the notebook environment.
+This checks that the masks and image variants exist and have matching dimensions. It writes a CSV report and visual previews to `validation/`. Inspect the overlays manually; passing these basic checks does not guarantee annotation quality.
+
+### 6. Run the Ajami segmentation experiment
+
+Run the experiment with its default settings from the project directory:
+
+```powershell
+python run_ajami.py
+```
+
+The results are saved under `runs_ajami/`. This script requires PyTorch in the active Python environment.
+
+For a shorter CPU smoke test, run:
+
+```powershell
+python run_ajami.py --size 256 --base 8 --epochs 5 --folds 3
+```
